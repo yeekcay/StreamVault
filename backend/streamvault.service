@@ -1,0 +1,15 @@
+[Unit]
+Description=StreamVault Backend Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/streamvault/backend
+Environment="STREAMVAULT_PORT=9005"
+ExecStart=/var/www/streamvault/backend/venv/bin/python server.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
